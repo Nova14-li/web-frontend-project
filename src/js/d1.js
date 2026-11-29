@@ -1,4 +1,5 @@
-const DATA_URL = '../data/d1.json'; // d1.html 在 src/，数据在 data/，故回退一层
+const DATA_FILE = 'data/d1.json';
+const DATA_URL = `../${DATA_FILE}`; // d1.html 在 src/，数据在 data/，故回退一层
 const PLAY_INTERVAL = 800;          // 播放时每步停留毫秒数，只影响节奏，不影响结果
 
 /** 一次性抓取页面要用到的元素，避免在函数里反复查询 */
@@ -240,10 +241,7 @@ async function init() {
   try {
     data = await loadData(DATA_URL); // await 之后 data 才可用，下面的代码不会早于它执行
   } catch (err) {
-    // 数据没到位时给一条按顺序自查的提示，避免白屏找不到原因
-    el.status.classList.add('error');
-    el.status.textContent =
-      `数据没加载成功（${err.message}）。按顺序查：控制台报错 → 地址栏是不是 http:// 打开 → 路径与文件名是否为 data/d1.json。`;
+    showLoadError(el.status, err, DATA_FILE);
     return;
   }
 

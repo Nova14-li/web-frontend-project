@@ -161,3 +161,17 @@ function createPlayer({ total = 0, interval = 800, onStep, onPlayState } = {}) {
 
   return player;
 }
+
+/* ---------- 7. 数据加载失败提示 ---------- */
+
+/**
+ * 数据没加载成功时的兜底提示，三页共用：标红状态栏并给出按顺序自查的线索。
+ * @param {HTMLElement} statusEl 状态栏元素
+ * @param {Error} err 捕获到的错误
+ * @param {string} dataFile 数据文件路径，提示里让用户核对文件名
+ */
+function showLoadError(statusEl, err, dataFile) {
+  statusEl.classList.add('error');
+  statusEl.textContent =
+    `数据没加载成功（${err.message}）。按顺序查：控制台报错 → 地址栏是不是 http:// 打开 → 路径与文件名是否为 ${dataFile}。`;
+}
