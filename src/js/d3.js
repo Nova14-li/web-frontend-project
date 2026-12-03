@@ -366,6 +366,7 @@ function startRun() {
 
 function setN(n) {
   currentN = n;
+  savePersist('d3', { n });
   el.range.value = n;
   // 滑块左侧填色比例：32 档里的第几档
   el.range.style.setProperty('--fill', `${((n - 1) / (MAX_N - 1)) * 100}%`);
@@ -458,7 +459,9 @@ async function init() {
 
   renderChartText();
   bindEvents();
-  setN(data.param.default);
+  const saved = loadPersist('d3');
+  const startN = clamp(saved.n ?? data.param.default, data.param.min, data.param.max);
+  setN(startN); // 按本页上次取的 n 打开
 }
 
 init();

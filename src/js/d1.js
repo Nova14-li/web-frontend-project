@@ -172,6 +172,8 @@ function renderStep(i) {
   el.depth.textContent = `栈深 ${step.stack.length}`;
   el.prevBtn.disabled = i === 0;
   el.nextBtn.disabled = i === steps.length - 1;
+
+  savePersist('d1', { step: i }); // 记住本次进度
 }
 
 /* ---------- 3. 图例：难点 1 画面右下角的三色说明（d1 独有） ---------- */
@@ -205,6 +207,7 @@ function rebuild(n) {
   el.paramInput.value = n;    // 输入框与当前序列保持同步
   steps = buildTrace(n);
   player.load(steps.length);  // 内部会停播并回到第 1 步
+  savePersist('d1', { n });   // 记住本页这次取的 n
 }
 
 /* ---------- 5. 绑定事件（d1 的控件语义） ---------- */
@@ -258,7 +261,10 @@ async function init() {
   labels = renderLegend(data.legend); // 图例文字来自 JSON，同时得到徽章用的中文名
   renderParam({ label: el.paramLabel, input: el.paramInput, hint: el.hint }, data.param);
   bindEvents();
-  rebuild(data.param.default); // 按 JSON 里的默认 n 生成第一条序列
+  const saved = loadPersist('d1');
+  const startN = clamp(saved.n ?? data.param.default, data.param.min, data.param.max);
+  rebuild(startN); // 按本页上次取的 n 生成序列
+  if (saved.step) player.goTo(clamp(saved.step, 0, steps.length - 1)); // 回到上次进度
 }
 
 init();

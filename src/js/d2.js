@@ -405,6 +405,7 @@ function drawBackLines() {
 function updateScore() {
   el.streak.textContent = fill(data.score.streak, { n: streak });
   el.wrong.textContent = fill(data.score.wrong, { n: wrongCount });
+  savePersist('d2', { streak, wrong });
 }
 
 /** 进度按「第几次返回判定」算，不按步骤算——这一页的单位是判定，不是步 */
@@ -753,6 +754,7 @@ function renderStep(i) {
 
   // 连线要等布局落定才量得到坐标
   requestAnimationFrame(drawBackLines);
+  savePersist('d2', { step: i }); // 进度每进一步都记一次
 }
 
 /* ---------- 9. 播放器、换 n、回到上一题 ---------- */
@@ -782,6 +784,7 @@ function startDemo() {
 function rebuild(n, { hint = false } = {}) {
   currentN = n;
   el.paramInput.value = n;
+  savePersist('d2', { n });
   const trace = buildTrace(n);
   steps = trace.steps;
   returns = trace.returns;
@@ -830,6 +833,7 @@ function bindEvents() {
     renderStack(steps[player.index] ? steps[player.index].stack : [], steps[player.index] ? steps[player.index].ask : null);
     drawBackLines();
     el.status.textContent = showHint ? '' : data.hintToggle.off;
+    savePersist('d2', { hint: showHint });
   });
 
   // 回溯路径：第一次点开时画，之后每次点都重放动画
@@ -873,9 +877,19 @@ async function init() {
 
   codePanel.render(data.code);
   renderParam({ label: el.paramLabel, input: el.paramInput, hint: el.hint }, data.param);
-  updateScore();
   bindEvents();
-  rebuild(data.param.default);
+
+  const saved = loadPersist('d2');
+  const startN = clamp(saved.n ?? data.param.default, data.param.min, data.param.max);
+  rebuild(startN); // 按本页上次取的 n 生成序列（内部会把成绩归零）
+
+  // 恢复上次的成绩、提示开关与进度
+  streak = saved.streak ?? 0;
+  wrongCount = saved.wrong ?? 0;
+  showHint = saved.hint ?? true;
+  el.hintToggle.checked = showHint;
+  updateScore();
+  if (saved.step) player.goTo(clamp(saved.step, 0, steps.length - 1));
 
   // 字体换过之后代码行高会变，连线要按最终布局再量一次
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawBackLines);
