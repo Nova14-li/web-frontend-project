@@ -27,93 +27,11 @@ let steps = [];      // 当前 n 生成出来的步骤序列
 let currentN = 3;    // 当前使用的 n
 let labels = {};     // 「状态 → 中文名」映射，由 renderLegend 生成
 
-const stepById = (id) => data.steps.find((s) => s.id === id);
 const codePanel = createCodePanel(el.code); // 代码区组件，渲染与高亮都委托给它
 
-/* ---------- 1. 按 n 生成整条调用序列（d1 独有） ---------- */
 
-/**
- * 模拟 fib(n) 的执行，把「每发生一件事」记成一条步骤快照。
- * 每步存完整栈快照，渲染端只管照着画，因此单步回退天然成立。
- *
- * 快照字段：line（高亮行号）、text（解说）、call（即将执行的调用）、stack（栈底 → 栈顶）
- * 帧字段：  n（本层的参数）、state（run/wait/done）、note（局部状态）、ret（返回地址）
- *
- * @param {number} n 递归参数
- * @returns {Array} 步骤数组
- */
-function buildTrace(n) {
-  const out = [];
-  const stack = [];
-  const snap = (id, vars) => {
-    const tpl = stepById(id);
-    out.push({
-      line: tpl.line,
-      text: fill(tpl.text, vars),
-      call: tpl.call, // 该步「即将执行」的调用表达式，模板里没写就是 undefined
-      stack: stack.map((f) => ({ ...f })), // 复制一份，避免后续改动污染快照
-    });
-  };
 
-  let calls = 0;      // 累计调用次数
-  let maxDepth = 0;   // 最大栈深
-
-  // 真递归：与讲解的算法一一对应，压栈/弹栈就是数组 push/pop
-  function fib(k, ret, depth) {
-    calls += 1;
-    maxDepth = Math.max(maxDepth, depth);
-
-    // 入栈：这一层的 n 是独立的一份拷贝
-    const frame = { n: k, state: 'run', note: fill(data.frame.noteEnter, { n: k }), ret };
-    stack.push(frame);
-    snap(depth === 1 ? 'enter' : 'push', { n: k, depth });
-
-    // 基线：n <= 1 直接返回，不再往下递归
-    if (k <= 1) {
-      frame.state = 'done';
-      frame.note = fill(data.frame.noteBase, { n: k });
-      snap('base', { n: k });
-      stack.pop();
-      return k;
-    }
-
-    // 先算左槽 fib(k-1)，本层转入等待
-    frame.state = 'wait';
-    frame.note = fill(data.frame.noteWaitLeft, { m: k - 1 });
-    snap('test', { n: k, m: k - 1 });
-    const a = fib(k - 1, fill(data.frame.retLeft, { line: stepById('test').line }), depth + 1);
-
-    // 左槽回来：本层恢复执行，接着算右槽 fib(k-2)
-    frame.state = 'run';
-    frame.note = fill(data.frame.noteWaitRight, { a, m: k - 2 });
-    snap('backLeft', { m: k - 1, value: a, n: k, r: k - 2 });
-    frame.state = 'wait';
-    const b = fib(k - 2, fill(data.frame.retRight, { line: stepById('test').line }), depth + 1);
-
-    // 右槽也回来：两槽齐全，求和后弹栈
-    frame.state = 'run';
-    frame.note = fill(data.frame.noteBackRight, { b });
-    snap('backRight', { m: k - 2, value: b, n: k });
-
-    const sum = a + b;
-    frame.state = 'done';
-    frame.note = fill(data.frame.noteSum, { a, b, sum });
-    snap('sum', { n: k, a, b, sum });
-    stack.pop();
-    return sum;
-  }
-
-  const result = fib(n, data.frame.retFirst, 1);
-  // 收尾：栈空，回到 main
-  out.push({
-    line: stepById('done').line,
-    text: fill(stepById('done').text, { n, sum: result, depth: maxDepth, calls }),
-    stack: [],
-  });
-  return out;
-}
-
-/* ---------- 2. 每步渲染：解说条、行高亮、栈帧、计数（d1 独有） ---------- */
+/* ---------- 1. 每步渲染：解说条、行高亮、栈帧、计数（d1 独有） ---------- */
 
 /**
  * 在已高亮的行内圈出「即将执行的调用」——难点 1 的二次突出，d1 专有。
@@ -176,7 +94,7 @@ function renderStep(i) {
   savePersist('d1', { step: i }); // 记住本次进度
 }
 
-/* ---------- 3. 图例：难点 1 画面右下角的三色说明（d1 独有） ---------- */
+/* ---------- 2. 图例：难点 1 画面右下角的三色说明（d1 独有） ---------- */
 
 /**
  * 渲染图例：状态色块 + 中文名。
@@ -193,7 +111,7 @@ function renderLegend(items) {
   return map;
 }
 
-/* ---------- 4. 播放器：状态机在 common.js，这里只把画面接上 ---------- */
+/* ---------- 3. 播放器：状态机在 common.js，这里只把画面接上 ---------- */
 
 const player = createPlayer({
   interval: PLAY_INTERVAL,
@@ -210,7 +128,7 @@ function rebuild(n) {
   savePersist('d1', { n });   // 记住本页这次取的 n
 }
 
-/* ---------- 5. 绑定事件（d1 的控件语义） ---------- */
+/* ---------- 4. 绑定事件（d1 的控件语义） ---------- */
 
 function bindEvents() {
   $$('[data-act]').forEach((btn) => {
@@ -238,7 +156,7 @@ function bindEvents() {
   });
 }
 
-/* ---------- 6. 启动 ---------- */
+/* ---------- 5. 启动 ---------- */
 
 async function init() {
   try {

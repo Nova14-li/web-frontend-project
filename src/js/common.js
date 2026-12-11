@@ -93,76 +93,9 @@ function renderParam(nodes, param) {
   nodes.hint.textContent = param.hint;
 }
 
-/* ---------- 6. 步进播放器（d1 步进推演 / d2 操作判定） ---------- */
 
-/**
- * 步进播放器：只管「第几步 + 定时器」，画面怎么画交给 onStep。
- * 开题说明把「播放控件」列为三页可复用的部分，所以状态机放这里；
- * d3 是参数探索型（拖滑块），不需要它。
- *
- * @param {object}   opts
- * @param {number}   [opts.total]       步骤总数，之后可用 load() 换
- * @param {number}   [opts.interval]    播放时每步停留毫秒（只影响节奏，不影响结果）
- * @param {Function} [opts.onStep]      (index, total) => void，每换一步调用
- * @param {Function} [opts.onPlayState] (playing) => void，播放状态变化时调用
- */
-function createPlayer({ total = 0, interval = 800, onStep, onPlayState } = {}) {
-  let index = 0;
-  let timer = null;
 
-  const emit = () => {
-    onStep?.(index, total);
-    onPlayState?.(timer !== null);
-  };
-
-  const player = {
-    get index() { return index; },
-    get total() { return total; },
-
-    /** 换一批步骤：停播、回到第 1 步 */
-    load(n) {
-      clearInterval(timer);
-      timer = null;
-      total = n;
-      index = 0;
-      emit();
-      return player;
-    },
-
-    /** 跳到第 i 步，越界自动夹到首尾 */
-    goTo(i) {
-      index = Math.max(0, Math.min(i, total - 1));
-      emit();
-    },
-
-    next() { player.goTo(index + 1); },
-    prev() { player.goTo(index - 1); },
-
-    pause() {
-      clearInterval(timer);
-      timer = null;
-      emit();
-    },
-
-    /** 播放：到最后一步自动停；已在末尾则从头放 */
-    play() {
-      if (total < 2) return;
-      if (index >= total - 1) player.goTo(0);
-      clearInterval(timer);
-      timer = setInterval(() => {
-        if (index >= total - 1) return player.pause();
-        player.goTo(index + 1);
-      }, interval);
-      emit();
-    },
-
-    toggle() { timer ? player.pause() : player.play(); },
-  };
-
-  return player;
-}
-
-/* ---------- 7. 数据加载失败提示 ---------- */
+/* ---------- 6. 数据加载失败提示 ---------- */
 
 /**
  * 数据没加载成功时的兜底提示，三页共用：标红状态栏并给出按顺序自查的线索。
@@ -176,35 +109,3 @@ function showLoadError(statusEl, err, dataFile) {
     `数据没加载成功（${err.message}）。按顺序查：控制台报错 → 地址栏是不是 http:// 打开 → 路径与文件名是否为 ${dataFile}。`;
 }
 
-/* ---------- 8. 本地持久化（localStorage）：每页记住自己的 n 与进度 ---------- */
-
-const PERSIST_KEY = 'fib:state';
-
-/** 把值夹到 [min, max] 内，恢复取值/进度时防止越界 */
-const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
-
-/** 读取整份持久化数据；隐私模式 / 被禁用时退回空对象 */
-function readStore() {
-  try {
-    const raw = localStorage.getItem(PERSIST_KEY);
-    return raw ? JSON.parse(raw) : {};
-  } catch (e) {
-    return {};
-  }
-}
-
-/** 读取某个命名空间（d1/d2/d3）下的字段对象；不存在返回 {} */
-function loadPersist(key) {
-  return readStore()[key] || {};
-}
-
-/** 把 patch 合并进某个命名空间并写回；写入失败静默，不影响演示 */
-function savePersist(key, patch) {
-  try {
-    const store = readStore();
-    store[key] = Object.assign(store[key] || {}, patch);
-    localStorage.setItem(PERSIST_KEY, JSON.stringify(store));
-  } catch (e) {
-    /* 无痕窗口等场景下 localStorage 不可写，忽略即可 */
-  }
-}
