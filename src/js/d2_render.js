@@ -109,7 +109,7 @@ function renderAssembly(a) {
 function updateScore() {
   el.streak.textContent = fill(data.score.streak, { n: streak });
   el.wrong.textContent = fill(data.score.wrong, { n: wrongCount });
-  savePersist('d2', { streak, wrong });
+  savePersist('d2', { streak, wrong: wrongCount });
 }
 
 /** 进度按「第几次返回判定」算，不按步骤算——这一页的单位是判定，不是步 */

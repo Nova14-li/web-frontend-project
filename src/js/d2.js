@@ -140,7 +140,7 @@ async function init() {
 
   // 恢复上次的成绩、提示开关与进度
   streak = saved.streak ?? 0;
-  wrongCount = saved.wrong ?? 0;
+  wrongCount = Number.isFinite(saved.wrong) ? saved.wrong : 0;
   showHint = saved.hint ?? true;
   el.hintToggle.checked = showHint;
   updateScore();
