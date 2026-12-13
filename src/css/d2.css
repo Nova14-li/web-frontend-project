@@ -35,6 +35,8 @@
 .stage .code li { gap: 8px; padding: 2px 10px; }
 /* 代码与栈之间留一条更宽的走线缝，返回地址的连线才不至于挤成一根 */
 .stage > .panel:nth-child(2) { margin-right: 54px; }
+/* 栈在 d2 里帧数有限（n ≤ 5），收窄固定高度，起步那几步不再留大片空白 */
+.stack { min-height: 220px; }
 
 /* 正在执行的那一处调用：d2 用实底下划线，和 d1 的虚线框区分开 */
 .code .site.now {
@@ -69,7 +71,7 @@
   flex-direction: column;
   gap: 10px;
   padding: 16px 14px;
-  min-height: 300px;
+  min-height: 0; /* 组装台只画一条式子，去掉固定高度，随内容收合，起步不再留大片空白 */
 }
 .asm-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
 .asm-head b { font: 600 14px/1.4 "Cascadia Code", Consolas, monospace; }
@@ -252,7 +254,7 @@
 }
 
 /* ---------- 3.9 回溯路径回放 ---------- */
-.replay { margin-top: 16px; }
+.replay { margin-top: 12px; }
 .replay-body { overflow-x: auto; padding: 8px 12px 4px; }
 .replay-svg { display: block; max-width: none; }
 .replay-grid { stroke: #e9eef8; stroke-width: 1; stroke-dasharray: 3 5; }
@@ -311,7 +313,6 @@
   .stage { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .stage > .panel:nth-child(2) { margin-right: 0; } /* 变两栏后不再需要走线缝 */
   .stage > .panel:nth-child(4) { grid-column: 1 / -1; order: 3; } /* 组装台挪到下面整行 */
-  .assembly { min-height: 0; }
   .options { grid-template-columns: minmax(0, 1fr); }
 }
 

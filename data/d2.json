@@ -158,10 +158,9 @@
   ],
   "optionWhere": "第 {line} 行 · {label}",
   "replay": {
-    "button": "回放回溯路径",
+    "button": "回溯路径",
     "head": "回溯路径",
     "hint": "折线从最深的帧一路回到 main，每段的标签就是那条返回地址",
-    "again": "再放一次",
     "main": "main",
     "depthLabel": "第 {depth} 层",
     "segment": "第 {line} 行 {side}",

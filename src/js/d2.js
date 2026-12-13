@@ -91,13 +91,16 @@ function bindEvents() {
     savePersist('d2', { hint: showHint });
   });
 
-  // 回溯路径：第一次点开时画，之后每次点都重放动画
+  // 回溯路径：点一次展开、再点一次收起，按钮名称始终不变
   el.replayBtn.addEventListener('click', () => {
-    hideCounterExample();
-    el.replayPanel.hidden = false;
-    drawReplay();
-    el.replayPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    el.replayBtn.textContent = data.replay.again;
+    if (el.replayPanel.hidden) {
+      hideCounterExample();
+      el.replayPanel.hidden = false;
+      drawReplay();
+      el.replayPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    } else {
+      el.replayPanel.hidden = true;
+    }
   });
 
   // 窗口尺寸变了，连线的落点也跟着变

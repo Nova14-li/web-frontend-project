@@ -44,7 +44,7 @@ body {
   padding: 28px 24px 56px;
 }
 .page-title { font-size: 24px; margin: 0 0 8px; }
-.page-summary { margin: 0 0 18px; color: var(--muted); max-width: 62ch; }
+.page-summary { margin: 0 0 18px; color: var(--muted); max-width: 75ch; }
 
 /* ---------- 1.5 通用卡片面板 ---------- */
 .panel {

@@ -70,7 +70,7 @@
       <button type="button" id="start-btn" class="btn-primary" hidden></button>
       <button type="button" id="restart-btn" class="ghost">重新开始</button>
       <button type="button" id="back-btn" class="ghost">回到上一题</button>
-      <button type="button" id="replay-btn" class="ghost">回放回溯路径</button>
+      <button type="button" id="replay-btn" class="ghost">回溯路径</button>
       <span id="counter" class="counter"></span>
       <!-- 运行指示：只在程序自己往下跑时亮，停住等人作答时熄灭 -->
       <span id="run-flag" class="run-flag" hidden></span>
@@ -87,7 +87,7 @@
     <p id="hint" class="hint"></p>
     <p id="status" class="status" role="alert"></p>
 
-    <!-- 回溯路径：点按钮才展开，折线段依次点亮 -->
+    <!-- 回溯路径：点一次展开、再点一次收起，折线段依次点亮 -->
     <section id="replay-panel" class="panel replay" hidden>
       <div class="panel-head">回溯路径<span class="code-hint" id="replay-hint"></span></div>
       <div class="replay-body" id="replay-body"></div>
