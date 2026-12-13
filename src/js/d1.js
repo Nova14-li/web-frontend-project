@@ -55,6 +55,29 @@ function markCall(li, call) {
   );
 }
 
+/**
+ * 建一张帧的「变量快照」面板：默认收起，点卡片时由 CSS 展开。
+ * 变量名与中文标签来自 JSON 的 data.frame.snapVars，值从 frame.vars 取；
+ * 还没算出的槽位显示 data.frame.snapPending。
+ * @param {object} frame 栈帧对象（含 vars 局部变量快照）
+ * @returns {HTMLElement}
+ */
+function makeSnap(frame) {
+  const snap = make('div', 'frame-snap');
+  snap.append(make('p', 'snap-title', data.frame.snapTitle));
+
+  const list = make('dl', 'snap-list');
+  (data.frame.snapVars || []).forEach(({ key, label }) => {
+    const value = frame.vars[key]; // 未算出的槽是 undefined，别用 || 判，0 会被误吞
+    list.append(
+      make('dt', '', label),
+      make('dd', '', value === undefined ? data.frame.snapPending : String(value)),
+    );
+  });
+  snap.append(list);
+  return snap;
+}
+
 /** 按第 i 步重画一次画面（不做压栈/弹栈计算，只画快照） */
 function renderStep(i) {
   const step = steps[i];
@@ -73,6 +96,8 @@ function renderStep(i) {
     if (depth === step.stack.length - 1) li.classList.add('top'); // 栈顶加标记
     li.style.setProperty('--h', 210 + depth * 8); // 越深色相越冷（蓝 → 靛）
     li.style.setProperty('--l', 97 - depth * 2);  // 越深底色越实，层次一眼可分
+    li.tabIndex = 0;          // 帧可聚焦，键盘也能展开快照
+    li.setAttribute('role', 'button');
 
     const head = make('div', 'frame-head');
     head.append(
@@ -83,6 +108,7 @@ function renderStep(i) {
       head,
       make('p', 'frame-note', frame.note),       // 局部状态
       make('p', 'frame-ret', `↩ ${frame.ret}`),  // 返回地址
+      makeSnap(frame),                           // 变量快照：默认收起，点卡片展开
     );
     el.stack.append(li);
   });
@@ -140,6 +166,21 @@ function bindEvents() {
       if (act === 'next') player.next();
       if (act === 'reset') { player.goTo(0); el.status.textContent = ''; }
     });
+  });
+
+  // 点栈帧卡片：展开 / 收起该帧的变量快照（事件委托，帧每次重画也不用重绑）
+  el.stack.addEventListener('click', (e) => {
+    const frame = e.target.closest('.frame');
+    if (frame) frame.classList.toggle('open');
+  });
+
+  // 键盘：焦点落在帧上时按 Enter / 空格同样能展开，不靠鼠标也能用
+  el.stack.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const frame = e.target.closest('.frame');
+    if (!frame) return;
+    e.preventDefault(); // 拦下空格默认的页面滚动
+    frame.classList.toggle('open');
   });
 
   // 改 n：合法就重算序列，非法就退回上一次的值

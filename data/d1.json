@@ -74,6 +74,13 @@
     "noteWaitRight": "左槽 {a}，等右槽 fib({m})",
     "noteBase": "n <= 1 成立，返回 {n}",
     "noteBackRight": "右槽 {b}，两槽齐全",
-    "noteSum": "{a} + {b} = {sum}，返回 {sum}"
+    "noteSum": "{a} + {b} = {sum}，返回 {sum}",
+    "snapTitle": "变量快照",
+    "snapPending": "未计算",
+    "snapVars": [
+      { "key": "n", "label": "n（本层参数）" },
+      { "key": "a", "label": "a（左槽）" },
+      { "key": "b", "label": "b（右槽）" }
+    ]
   }
 }

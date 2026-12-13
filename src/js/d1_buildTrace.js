@@ -8,7 +8,8 @@ const stepById = (id) => data.steps.find((s) => s.id === id);
  * 每步存完整栈快照，渲染端只管照着画，因此单步回退天然成立。
  *
  * 快照字段：line（高亮行号）、text（解说）、call（即将执行的调用）、stack（栈底 → 栈顶）
- * 帧字段：  n（本层的参数）、state（run/wait/done）、note（局部状态）、ret（返回地址）
+ * 帧字段：  n（本层的参数）、state（run/wait/done）、note（局部状态）、ret（返回地址）、
+ *           vars（本层局部变量快照：n / a / b，槽位没算出前为 undefined）
  *
  * @param {number} n 递归参数
  * @returns {Array} 步骤数组
@@ -22,7 +23,7 @@ function buildTrace(n) {
       line: tpl.line,
       text: fill(tpl.text, vars),
       call: tpl.call, // 该步「即将执行」的调用表达式，模板里没写就是 undefined
-      stack: stack.map((f) => ({ ...f })), // 复制一份，避免后续改动污染快照
+      stack: stack.map((f) => ({ ...f, vars: { ...f.vars } })), // 帧和 vars 都复制，避免后续改动污染历史快照
     });
   };
 
@@ -34,8 +35,14 @@ function buildTrace(n) {
     calls += 1;
     maxDepth = Math.max(maxDepth, depth);
 
-    // 入栈：这一层的 n 是独立的一份拷贝
-    const frame = { n: k, state: 'run', note: fill(data.frame.noteEnter, { n: k }), ret };
+    // 入栈：这一层的 n 是独立的一份拷贝；vars 记本层变量，a / b 两个槽等子调用返回后再填
+    const frame = {
+      n: k,
+      state: 'run',
+      note: fill(data.frame.noteEnter, { n: k }),
+      ret,
+      vars: { n: k }, // 参数 n 一开始就有值，a / b 还没算，渲染时显示「未计算」
+    };
     stack.push(frame);
     snap(depth === 1 ? 'enter' : 'push', { n: k, depth });
 
@@ -53,6 +60,7 @@ function buildTrace(n) {
     frame.note = fill(data.frame.noteWaitLeft, { m: k - 1 });
     snap('test', { n: k, m: k - 1 });
     const a = fib(k - 1, fill(data.frame.retLeft, { line: stepById('test').line }), depth + 1);
+    frame.vars.a = a; // 左槽算出来了，写进本层变量快照
 
     // 左槽回来：本层恢复执行，接着算右槽 fib(k-2)
     frame.state = 'run';
@@ -60,6 +68,7 @@ function buildTrace(n) {
     snap('backLeft', { m: k - 1, value: a, n: k, r: k - 2 });
     frame.state = 'wait';
     const b = fib(k - 2, fill(data.frame.retRight, { line: stepById('test').line }), depth + 1);
+    frame.vars.b = b; // 右槽也算出来了，本层变量快照两槽齐全
 
     // 右槽也回来：两槽齐全，求和后弹栈
     frame.state = 'run';
