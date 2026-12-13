@@ -4,7 +4,7 @@ function drawChart() {
   const canvas = el.chart;
   const wrap = canvas.parentElement;
   const width = Math.max(320, wrap.clientWidth);
-  const height = 340;
+  const height = 220;
   const dpr = Math.min(window.devicePixelRatio || 1, 2); // 高分屏按 2 倍画，再多就浪费
 
   canvas.width = Math.round(width * dpr);
