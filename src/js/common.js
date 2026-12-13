@@ -109,3 +109,14 @@ function showLoadError(statusEl, err, dataFile) {
     `数据没加载成功（${err.message}）。按顺序查：控制台报错 → 地址栏是不是 http:// 打开 → 路径与文件名是否为 ${dataFile}。`;
 }
 
+/* ---------- 7. 索引侧边栏：点竖签弹出 / 收起 ---------- */
+(function initIndexNav() {
+  const nav = $('#index-nav');
+  const tab = $('#index-nav-tab');
+  if (!nav || !tab) return;
+  tab.addEventListener('click', () => {
+    const open = nav.classList.toggle('open');
+    tab.setAttribute('aria-expanded', String(open));
+    tab.setAttribute('aria-label', open ? '收起索引' : '展开索引');
+  });
+})();

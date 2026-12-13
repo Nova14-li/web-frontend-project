@@ -97,6 +97,20 @@
   <!-- 返回值飞行用的浮层：不参与布局，也不拦截鼠标 -->
   <div id="fly-layer" class="fly-layer" aria-hidden="true"></div>
 
+  <!-- 索引侧边栏：平时只露出一小截，点箭头弹出，可跳转其它页或首页 -->
+  <nav class="index-nav" id="index-nav" aria-label="页面索引">
+    <ul class="index-nav__links">
+      <li><a href="index.html">首页</a></li>
+      <li><a href="d1.html">难点 1 · 独立栈帧</a></li>
+      <li><a href="d2.html" class="is-current" aria-current="page">难点 2 · 返回地址</a></li>
+      <li><a href="d3.html">难点 3 · 调用次数与栈深</a></li>
+    </ul>
+    <button type="button" class="index-nav__tab" id="index-nav-tab" aria-expanded="false">
+      <span class="index-nav__arrow" aria-hidden="true">◀</span>
+      <span class="index-nav__label">索引</span>
+    </button>
+  </nav>
+
   <script src="js/common.js"></script>
   <script src="js/common_creatPlayer.js"></script>
   <script src="js/common_localstorage.js"></script>
