@@ -6,6 +6,14 @@
   align-items: start;
 }
 
+/* 左列：代码、图例、控件、参数说明纵向排开，紧凑填掉代码区下方空白 */
+.col {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
 /* ---------- 2.2 行内再圈一层：即将执行的那个调用（虚线框 + 浅底 + 出现时闪一下） ---------- */
 .code .call {
   border-radius: 4px;
@@ -46,9 +54,14 @@
 .snap-list dd { margin: 0; color: var(--text); overflow-wrap: anywhere; }
 
 /* ---------- 2.4 图例：三种颜色对应三种帧状态（外壳与 .chip 在 style.css，这里只定色） ---------- */
-.legend { margin: 14px 0 0; }
+/* 图例已收进左列，间距交给 .col 的 gap，这里把原来的上外边距清零 */
+.legend { margin: 0; }
 .chip.state-run::before  { background: #c47c11; }
 .chip.state-done::before { background: #0d8a5a; }
+
+/* 控件栏与参数说明也进了左列：清掉 style.css 里给它们的顶部外边距，交给 .col 的 gap 统一排 */
+.col .controls { margin-top: 0; }
+.col .hint { margin: 0; }
 
 /* ---------- 2.5 d1 专用响应式：两栏压缩、手机才上下排 ---------- */
 @media (max-width: 760px) {

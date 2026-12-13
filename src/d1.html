@@ -22,10 +22,31 @@
     <p id="narration" class="narration" aria-live="polite"></p>
 
     <section class="stage">
-      <!-- 左：代码区，行由 JSON 的 code 数组生成 -->
-      <div class="panel">
-        <div class="panel-head">代码<span class="muted">当前执行行高亮</span></div>
-        <ol id="code" class="code"></ol>
+      <!-- 左：代码区，下方紧凑排图例与控件，行由 JSON 的 code 数组生成 -->
+      <div class="col">
+        <div class="panel">
+          <div class="panel-head">代码<span class="muted">当前执行行高亮</span></div>
+          <ol id="code" class="code"></ol>
+        </div>
+
+        <!-- 图例：三色对应三种帧状态，文字来自 JSON -->
+        <div id="legend" class="legend"></div>
+
+        <!-- 控件栏与参数区 -->
+        <div class="controls">
+          <button type="button" data-act="reset">重置</button>
+          <button type="button" data-act="prev">单步回退</button>
+          <button type="button" data-act="play">播放</button>
+          <button type="button" data-act="next">单步前进</button>
+          <label class="param">
+            <span id="param-label"></span>
+            <input id="param-input" type="number" inputmode="numeric">
+          </label>
+          <span id="counter" class="counter"></span>
+          
+        </div>
+
+        <p id="hint" class="hint"></p>
       </div>
 
       <!-- 右：调用栈区，帧由当前 step 的 stack 生成（栈底在下，栈顶在上） -->
@@ -35,23 +56,6 @@
       </div>
     </section>
 
-    <!-- 图例：三色对应三种帧状态，文字来自 JSON -->
-    <div id="legend" class="legend"></div>
-
-    <!-- 控件栏与参数区 -->
-    <div class="controls">
-      <button type="button" data-act="reset">重置</button>
-      <button type="button" data-act="prev">单步回退</button>
-      <button type="button" data-act="play">播放</button>
-      <button type="button" data-act="next">单步前进</button>
-      <span id="counter" class="counter"></span>
-      <label class="param">
-        <span id="param-label"></span>
-        <input id="param-input" type="number" inputmode="numeric">
-      </label>
-    </div>
-
-    <p id="hint" class="hint"></p>
     <p id="status" class="status" role="alert"></p>
   </main>
 

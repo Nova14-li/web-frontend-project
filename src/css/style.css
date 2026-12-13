@@ -146,7 +146,7 @@ button.ghost {
   color: #2b4573;
   font-weight: 600;
 }
-.counter { margin-left: auto; font-size: 13px; color: var(--muted); }
+.counter { margin-left: 0; font-size: 13px; color: var(--muted); }
 
 /* ---------- 1.8 参数输入（d1 的 n、d3 的滑块都套这个外壳） ---------- */
 .param {
