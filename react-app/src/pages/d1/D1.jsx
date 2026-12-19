@@ -118,7 +118,7 @@ export default function D1() {
     return (
       <>
         <Topbar tag="难点 1 / 3 · 调用栈帧" />
-        <main className="wrap">
+        <main className="wrap d1">
           <p className="status error" role="alert">
             数据没加载成功（{loadError.message}）。按顺序查：控制台报错 → 地址栏是不是 http:// 打开 → 路径与文件名是否为 {DATA_FILE}。
           </p>
@@ -132,7 +132,7 @@ export default function D1() {
     return (
       <>
         <Topbar tag="难点 1 / 3 · 调用栈帧" />
-        <main className="wrap">
+        <main className="wrap d1">
           <p className="status">加载中…</p>
         </main>
         <IndexNav current="/d1" />
@@ -146,7 +146,7 @@ export default function D1() {
     <>
       <Topbar tag="难点 1 / 3 · 调用栈帧" />
 
-      <main className="wrap">
+      <main className="wrap d1">
         <h1 className="page-title">{data.title}</h1>
         <p className="page-summary">{data.summary}</p>
 
