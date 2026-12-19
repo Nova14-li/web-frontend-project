@@ -1,6 +1,4 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import Topbar from '../../components/Topbar';
-import IndexNav from '../../components/IndexNav';
 import ChartPanel from './ChartPanel';
 import { CALLS, MAX_N } from './d3_calls';
 import { fmt, formatTime } from './d3_format';
@@ -155,27 +153,19 @@ export default function D3() {
   /* ---------- 7. 加载失败 / 加载中 ---------- */
   if (loadError) {
     return (
-      <div className="d3">
-        <Topbar tag="难点 3 / 3 · 调用次数与栈深" />
-        <main className="wrap">
-          <p className="status error" role="alert">
-            页面内容没有加载成功（错误信息：{loadError.message}）。请刷新页面重试；如果你是在浏览器里直接打开本地文件，请改为通过网站地址访问；仍然不行请联系老师。
-          </p>
-        </main>
-        <IndexNav current="/d3" />
-      </div>
+      <main className="wrap">
+        <p className="status error" role="alert">
+          页面内容没有加载成功（错误信息：{loadError.message}）。请刷新页面重试；如果你是在浏览器里直接打开本地文件，请改为通过网站地址访问；仍然不行请联系老师。
+        </p>
+      </main>
     );
   }
 
   if (!data) {
     return (
-      <div className="d3">
-        <Topbar tag="难点 3 / 3 · 调用次数与栈深" />
-        <main className="wrap">
-          <p className="status">正在加载，请稍候…</p>
-        </main>
-        <IndexNav current="/d3" />
-      </div>
+      <main className="wrap">
+        <p className="status">正在加载，请稍候…</p>
+      </main>
     );
   }
 
@@ -203,10 +193,7 @@ export default function D3() {
   const scaleToggleText = mode === 'log' ? data.chart.toLinear : data.chart.toLog;
 
   return (
-    <div className="d3">
-      <Topbar tag="难点 3 / 3 · 调用次数与栈深" />
-
-      <main className="wrap">
+    <main className="wrap">
         <h1 className="page-title">{data.title}</h1>
         <p className="page-summary">{data.summary}</p>
 
@@ -306,11 +293,8 @@ export default function D3() {
           </section>
         </div>
 
-        <p className="hint">{data.formula}</p>
-        <p className="status" role="alert">{status}</p>
-      </main>
-
-      <IndexNav current="/d3" />
-    </div>
+      <p className="hint">{data.formula}</p>
+      <p className="status" role="alert">{status}</p>
+    </main>
   );
 }

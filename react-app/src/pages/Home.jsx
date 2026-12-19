@@ -1,5 +1,3 @@
-import Topbar from '../components/Topbar';
-
 /* ---------- 首页：大标题 + 三张并列卡片（由 index.html 迁移而来） ---------- */
 
 const CARDS = [
@@ -28,32 +26,29 @@ const CARDS = [
 
 export default function Home() {
   return (
-    <>
-      <Topbar tag="三步看懂递归与调用栈" />
-      <main className="wrap">
-        <section className="hero">
-          <h1 className="hero-title">递归与调用栈</h1>
-          <p className="hero-sub">
-            函数调用自己时，系统会用「栈」把每一层的参数、变量和返回地址都记下来。下面三个互动演示，带你一步步看清这个容易绕晕的过程，建议按 1 → 2 → 3 的顺序体验。
-          </p>
-        </section>
+    <main className="wrap">
+      <section className="hero">
+        <h1 className="hero-title">递归与调用栈</h1>
+        <p className="hero-sub">
+          函数调用自己时，系统会用「栈」把每一层的参数、变量和返回地址都记下来。下面三个互动演示，带你一步步看清这个容易绕晕的过程，建议按 1 → 2 → 3 的顺序体验。
+        </p>
+      </section>
 
-        <section className="cards">
-          {CARDS.map((card) => (
-            <article className="card" key={card.tag}>
-              <span className="card-tag">{card.tag}</span>
-              <h2 className="card-title">{card.title}</h2>
-              <p className="card-text">{card.text}</p>
-              <ul className="card-features">
-                {card.features.map((f) => (
-                  <li key={f}>{f}</li>
-                ))}
-              </ul>
-              <a className="card-btn" href={card.href}>进入{card.tag.split(' · ')[0]}</a>
-            </article>
-          ))}
-        </section>
-      </main>
-    </>
+      <section className="cards">
+        {CARDS.map((card) => (
+          <article className="card" key={card.tag}>
+            <span className="card-tag">{card.tag}</span>
+            <h2 className="card-title">{card.title}</h2>
+            <p className="card-text">{card.text}</p>
+            <ul className="card-features">
+              {card.features.map((f) => (
+                <li key={f}>{f}</li>
+              ))}
+            </ul>
+            <a className="card-btn" href={card.href}>进入{card.tag.split(' · ')[0]}</a>
+          </article>
+        ))}
+      </section>
+    </main>
   );
 }

@@ -1,6 +1,4 @@
 import { Fragment, useCallback, useEffect, useMemo, useState } from 'react';
-import Topbar from '../../components/Topbar';
-import IndexNav from '../../components/IndexNav';
 import Narration from '../../components/Narration';
 import CodePanel from '../../components/CodePanel';
 import PlayerControls from '../../components/PlayerControls';
@@ -116,37 +114,26 @@ export default function D1() {
   /* ---------- 8. 加载失败 / 加载中 ---------- */
   if (loadError) {
     return (
-      <>
-        <Topbar tag="难点 1 / 3 · 独立栈帧" />
-        <main className="wrap d1">
-          <p className="status error" role="alert">
-            页面内容没有加载成功（错误信息：{loadError.message}）。请刷新页面重试；如果你是在浏览器里直接打开本地文件，请改为通过网站地址访问；仍然不行请联系老师。
-          </p>
-        </main>
-        <IndexNav current="/d1" />
-      </>
+      <main className="wrap d1">
+        <p className="status error" role="alert">
+          页面内容没有加载成功（错误信息：{loadError.message}）。请刷新页面重试；如果你是在浏览器里直接打开本地文件，请改为通过网站地址访问；仍然不行请联系老师。
+        </p>
+      </main>
     );
   }
 
   if (!data || steps.length === 0) {
     return (
-      <>
-        <Topbar tag="难点 1 / 3 · 独立栈帧" />
-        <main className="wrap d1">
-          <p className="status">正在加载，请稍候…</p>
-        </main>
-        <IndexNav current="/d1" />
-      </>
+      <main className="wrap d1">
+        <p className="status">正在加载，请稍候…</p>
+      </main>
     );
   }
 
   const step = steps[index];
 
   return (
-    <>
-      <Topbar tag="难点 1 / 3 · 独立栈帧" />
-
-      <main className="wrap d1">
+    <main className="wrap d1">
         <h1 className="page-title">{data.title}</h1>
         <p className="page-summary">{data.summary}</p>
 
@@ -253,10 +240,7 @@ export default function D1() {
           </div>
         </section>
 
-        <p className="status" role="alert">{status}</p>
-      </main>
-
-      <IndexNav current="/d1" />
-    </>
+      <p className="status" role="alert">{status}</p>
+    </main>
   );
 }

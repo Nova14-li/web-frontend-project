@@ -1,6 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
-import Topbar from '../../components/Topbar';
-import IndexNav from '../../components/IndexNav';
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import Narration from '../../components/Narration';
 import CodePanel from '../../components/CodePanel';
 import ParamInput from '../../components/ParamInput';
@@ -11,8 +9,10 @@ import { buildTrace } from './d2_buildTrace';
 import StackPanel from './StackPanel';
 import AssemblyPanel from './AssemblyPanel';
 import QuizPanel from './QuizPanel';
-import ReplayPanel from './ReplayPanel';
 import './d2.css';
+
+/* 回溯路径面板只有点「回放回溯路径」时才用得到，单独拆成按需加载的 chunk */
+const ReplayPanel = lazy(() => import('./ReplayPanel'));
 
 const DATA_FILE = 'data/d2.json';
 const DATA_URL = './data/d2.json'; // public/ 目录由 Vite 挂到站点根路径
@@ -215,27 +215,19 @@ export default function D2() {
   /* ---------- 9. 加载失败 / 加载中 ---------- */
   if (loadError) {
     return (
-      <>
-        <Topbar tag="难点 2 / 3 · 返回值回到哪" />
-        <main className="wrap">
-          <p className="status error" role="alert">
-            页面内容没有加载成功（错误信息：{loadError.message}）。请刷新页面重试；如果你是在浏览器里直接打开本地文件，请改为通过网站地址访问；仍然不行请联系老师。
-          </p>
-        </main>
-        <IndexNav current="/d2" />
-      </>
+      <main className="wrap">
+        <p className="status error" role="alert">
+          页面内容没有加载成功（错误信息：{loadError.message}）。请刷新页面重试；如果你是在浏览器里直接打开本地文件，请改为通过网站地址访问；仍然不行请联系老师。
+        </p>
+      </main>
     );
   }
 
   if (!data || steps.length === 0) {
     return (
-      <>
-        <Topbar tag="难点 2 / 3 · 返回值回到哪" />
-        <main className="wrap">
-          <p className="status">正在加载，请稍候…</p>
-        </main>
-        <IndexNav current="/d2" />
-      </>
+      <main className="wrap">
+        <p className="status">正在加载，请稍候…</p>
+      </main>
     );
   }
 
@@ -385,8 +377,6 @@ export default function D2() {
 
   return (
     <>
-      <Topbar tag="难点 2 / 3 · 返回值回到哪" />
-
       <main className="wrap">
         <div className="page-head">
           <div>
@@ -489,12 +479,13 @@ export default function D2() {
         <p className="hint">{data.param.hint}</p>
         <p className="status" role="alert">{status}</p>
 
-        <ReplayPanel open={replayOpen} returns={returns} data={data.replay} />
+        {replayOpen && (
+          <Suspense fallback={null}>
+            <ReplayPanel open={replayOpen} returns={returns} data={data.replay} />
+          </Suspense>
+        )}
       </main>
-
       <div className="fly-layer" ref={flyLayerRef} aria-hidden="true"></div>
-
-      <IndexNav current="/d2" />
     </>
   );
 }
