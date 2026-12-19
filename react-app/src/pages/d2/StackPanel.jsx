@@ -7,7 +7,7 @@ import { forwardRef } from 'react';
 const StackPanel = forwardRef(function StackPanel({ stack, stateLabel, shakeDepth, showHint, askedDepth }, ref) {
   return (
     <div className="panel">
-      <div className="panel-head">调用栈<span>栈深 {stack.length}</span></div>
+      <div className="panel-head">调用栈<span>栈深 {stack.length} 层</span></div>
       <ul className={`stack${showHint ? '' : ' no-hint'}`} ref={ref}>
         {stack.map((frame, idx) => {
           const isTop = idx === stack.length - 1;
@@ -26,7 +26,7 @@ const StackPanel = forwardRef(function StackPanel({ stack, stateLabel, shakeDept
                 <span className="badge">{stateLabel(frame.state)}</span>
               </div>
               <p className="frame-note">{frame.note}</p>
-              <p className="frame-ret">{`↩ ${frame.ret}`}</p>
+              <p className="frame-ret">{`返回到：${frame.ret}`}</p>
               {frame.state === 'done' && frame.value != null && (
                 <p className="frame-value">{`return ${frame.value}`}</p>
               )}

@@ -8,7 +8,7 @@ import { fill } from '../../lib/utils';
 const AssemblyPanel = forwardRef(function AssemblyPanel({ assembly, data, targetSlot }, ref) {
   return (
     <div className="panel">
-      <div className="panel-head">组装台<span className="code-hint">{data.hint}</span></div>
+      <div className="panel-head">算式进度<span className="code-hint">{data.hint}</span></div>
       <div className="assembly" ref={ref}>
         {!assembly ? (
           <p className="asm-idle">{data.idle}</p>

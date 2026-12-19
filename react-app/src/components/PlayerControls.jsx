@@ -14,10 +14,10 @@ export default function PlayerControls({
 }) {
   return (
     <>
-      <button type="button" onClick={onReset}>重置</button>
-      <button type="button" onClick={onPrev} disabled={index === 0}>单步回退</button>
-      <button type="button" onClick={onPlay}>{playing ? '暂停' : '播放'}</button>
-      <button type="button" onClick={onNext} disabled={index === total - 1}>单步前进</button>
+      <button type="button" onClick={onReset}>回到开头</button>
+      <button type="button" onClick={onPrev} disabled={index === 0}>上一步</button>
+      <button type="button" onClick={onPlay}>{playing ? '暂停' : '自动播放'}</button>
+      <button type="button" onClick={onNext} disabled={index === total - 1}>下一步</button>
       <span className="counter">{counter}</span>
     </>
   );

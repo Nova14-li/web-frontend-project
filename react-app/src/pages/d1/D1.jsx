@@ -92,7 +92,7 @@ export default function D1() {
     const { min, max } = data.param;
     if (!Number.isInteger(n) || n < min || n > max) {
       setParamValue(String(currentN));
-      setStatus(`n 请填 ${min}–${max} 之间的整数。`);
+      setStatus(`n 需要是 ${min} 到 ${max} 之间的整数，已恢复为上一次的值。`);
       return;
     }
     setStatus('');
@@ -117,10 +117,10 @@ export default function D1() {
   if (loadError) {
     return (
       <>
-        <Topbar tag="难点 1 / 3 · 调用栈帧" />
+        <Topbar tag="难点 1 / 3 · 独立栈帧" />
         <main className="wrap d1">
           <p className="status error" role="alert">
-            数据没加载成功（{loadError.message}）。按顺序查：控制台报错 → 地址栏是不是 http:// 打开 → 路径与文件名是否为 {DATA_FILE}。
+            页面内容没有加载成功（错误信息：{loadError.message}）。请刷新页面重试；如果你是在浏览器里直接打开本地文件，请改为通过网站地址访问；仍然不行请联系老师。
           </p>
         </main>
         <IndexNav current="/d1" />
@@ -131,9 +131,9 @@ export default function D1() {
   if (!data || steps.length === 0) {
     return (
       <>
-        <Topbar tag="难点 1 / 3 · 调用栈帧" />
+        <Topbar tag="难点 1 / 3 · 独立栈帧" />
         <main className="wrap d1">
-          <p className="status">加载中…</p>
+          <p className="status">正在加载，请稍候…</p>
         </main>
         <IndexNav current="/d1" />
       </>
@@ -144,7 +144,7 @@ export default function D1() {
 
   return (
     <>
-      <Topbar tag="难点 1 / 3 · 调用栈帧" />
+      <Topbar tag="难点 1 / 3 · 独立栈帧" />
 
       <main className="wrap d1">
         <h1 className="page-title">{data.title}</h1>
@@ -207,7 +207,7 @@ export default function D1() {
 
           {/* 右：调用栈区，帧由当前 step 的 stack 生成 */}
           <div className="panel">
-            <div className="panel-head">调用栈<span>栈深 {step.stack.length}</span></div>
+            <div className="panel-head">调用栈<span>栈深 {step.stack.length} 层</span></div>
             <ul className="stack">
               {step.stack.map((frame, depth) => {
                 const isTop = depth === step.stack.length - 1;
@@ -231,7 +231,7 @@ export default function D1() {
                       <span className="badge">{labels[frame.state] || frame.state}</span>
                     </div>
                     <p className="frame-note">{frame.note}</p>
-                    <p className="frame-ret">{`↩ ${frame.ret}`}</p>
+                    <p className="frame-ret">{`返回到：${frame.ret}`}</p>
                     <div className="frame-snap">
                       <p className="snap-title">{data.frame.snapTitle}</p>
                       <dl className="snap-list">

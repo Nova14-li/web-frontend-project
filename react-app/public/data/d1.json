@@ -1,86 +1,86 @@
 {
   "title": "难点 1 · 每一层递归都有独立的栈帧",
-  "summary": "函数调用自身时，系统为每一层压入一张栈帧：参数和局部变量各存一份。调用时压栈，返回时弹栈。",
+  "summary": "每调用一次 fib，系统就会为这一层压入一张独立的「栈帧」：参数和局部变量各存一份，互不覆盖。函数返回时，这张栈帧才会被弹出。",
   "code": [
     "int fib(int n) {",
     "    if (n <= 1) return n;",
     "    return fib(n - 1) + fib(n - 2);",
     "}"
   ],
-  "codeHint": "实底=当前行 · 虚线框=即将执行",
+  "codeHint": "底色高亮 = 正在执行的那一行 · 虚线框 = 下一步要调用的函数",
   "param": {
     "name": "n",
     "label": "递归参数 n",
     "min": 1,
     "max": 10,
     "default": 3,
-    "hint": "n 决定最大栈深与栈帧总数：改 n 后整条调用序列会重新生成。"
+    "hint": "n 越大，调用栈越深、栈帧越多。改完 n 会回到第 1 步，从头开始演示。"
   },
   "legend": [
     { "state": "run", "label": "执行中" },
-    { "state": "wait", "label": "等待子调用" },
+    { "state": "wait", "label": "等待下一层返回" },
     { "state": "done", "label": "已返回" }
   ],
   "steps": [
     {
       "id": "enter",
       "line": 2,
-      "text": "main 调用 fib({n})：第一张栈帧入栈，参数 n = {n} 是这一层自己的拷贝。"
+      "text": "main 第一次调用 fib({n})：第一张栈帧入栈。这个 n = {n} 只属于这一层，是它自己的一份。"
     },
     {
       "id": "push",
       "line": 2,
-      "text": "压入 fib({n})：第 {depth} 张独立栈帧。这一层的 n = {n} 与上面几层同时存在，互不影响。"
+      "text": "又压入一张 fib({n}) 的栈帧（第 {depth} 层）。这一层的 n = {n} 和上面几层的同时存在，各管各的，互不影响。"
     },
     {
       "id": "test",
       "line": 3,
       "call": "fib(n - 1)",
-      "text": "fib({n}) 的 n = {n} > 1，执行第 3 行：先算加号左边的 fib({m})，本层转入等待。"
+      "text": "fib({n}) 的 n = {n} 大于 1，还不能返回。执行第 3 行：先算加号左边的 fib({m})，这一层转入「等待下一层返回」。"
     },
     {
       "id": "base",
       "line": 2,
-      "text": "n = {n} <= 1 成立，fib({n}) 直接 return {n}，这张卡片变为已返回。"
+      "text": "n = {n} <= 1，命中终止条件：fib({n}) 不用再往下算，直接返回 {n}。这张栈帧变成「已返回」。"
     },
     {
       "id": "backLeft",
       "line": 3,
       "call": "fib(n - 2)",
-      "text": "fib({m}) 弹栈，{value} 落回 fib({n}) 的加号左侧。fib({n}) 的 n 仍是 {n}，接着算右槽 fib({r})。"
+      "text": "fib({m}) 弹栈，把 {value} 交回 fib({n})，填在加号左边。看，fib({n}) 的 n 还是 {n}，没被改掉；它接着去算加号右边的 fib({r})。"
     },
     {
       "id": "backRight",
       "line": 3,
-      "text": "fib({m}) 弹栈，{value} 落回 fib({n}) 的加号右侧。两个槽都满了，本层可以求和。"
+      "text": "fib({m}) 弹栈，把 {value} 交回 fib({n})，填在加号右边。加号两边都齐了，这一层可以相加了。"
     },
     {
       "id": "sum",
       "line": 3,
-      "text": "fib({n}) 两槽齐全：{a} + {b} = {sum}，本层算出 {sum}。"
+      "text": "fib({n}) 两边的结果都齐了：{a} + {b} = {sum}，这一层算出 {sum}。"
     },
     {
       "id": "done",
       "line": 4,
-      "text": "最后一张帧弹出，栈空，main 收到 fib({n}) = {sum}。全程最大栈深 {depth}，一共调用 {calls} 次。"
+      "text": "最后一张栈帧也弹出了，调用栈清空，main 收到结果 fib({n}) = {sum}。整个过程最多同时叠了 {depth} 层，一共调用了 {calls} 次 fib。"
     }
   ],
   "frame": {
     "retFirst": "main 的调用处",
-    "retLeft": "第 {line} 行 加号左侧",
-    "retRight": "第 {line} 行 加号右侧",
-    "noteEnter": "刚入栈，n = {n} 是本层自己的拷贝",
-    "noteWaitLeft": "等 fib({m}) 的结果",
-    "noteWaitRight": "左槽 {a}，等右槽 fib({m})",
-    "noteBase": "n <= 1 成立，返回 {n}",
-    "noteBackRight": "右槽 {b}，两槽齐全",
+    "retLeft": "第 {line} 行 · 加号左边",
+    "retRight": "第 {line} 行 · 加号右边",
+    "noteEnter": "刚入栈：n = {n} 是这一层自己的一份",
+    "noteWaitLeft": "正在等 fib({m}) 的结果",
+    "noteWaitRight": "左边已有 {a}，正在等右边的 fib({m})",
+    "noteBase": "n <= 1，直接返回 {n}",
+    "noteBackRight": "右边也得到 {b}，两边齐了",
     "noteSum": "{a} + {b} = {sum}，返回 {sum}",
-    "snapTitle": "变量快照",
-    "snapPending": "未计算",
+    "snapTitle": "这一层的变量",
+    "snapPending": "还没算出来",
     "snapVars": [
-      { "key": "n", "label": "n（本层参数）" },
-      { "key": "a", "label": "a（左槽）" },
-      { "key": "b", "label": "b（右槽）" }
+      { "key": "n", "label": "n（这一层的参数）" },
+      { "key": "a", "label": "a（加号左边）" },
+      { "key": "b", "label": "b（加号右边）" }
     ]
   }
 }

@@ -1,12 +1,12 @@
 {
-  "title": "难点 2 · return 之后回到调用点的下一行",
-  "summary": "return 不会回到函数开头，而是回到「调用它的那一行」。程序每算出一个值就停下来等你：在代码上指出它该回到哪一处，指对了，值才会被投递进去。",
+  "title": "难点 2 · return 之后，回到调用它的下一行",
+  "summary": "一个函数算出结果后，不是回到函数开头重新执行，而是回到「刚才调用它的那一行」。每算出一个值，程序都会停下来等你：在下面三个位置里指出它该回到哪里，指对了，这个值才会被送过去。",
   "start": {
     "button": "开始演示",
-    "hint": "点「开始演示」后程序才往下跑，每步约 {pace} 秒，到 return 点会停下等你作答",
-    "running": "运行中",
-    "runningTitle": "程序自己在往下走；到 return 点会停下等你作答",
-    "again": "已回到第 1 步：按「开始演示」继续，或先改 n。"
+    "hint": "点「开始演示」后程序才往下跑，每步约 {pace} 秒，遇到返回值时会停下来等你作答",
+    "running": "自动播放中",
+    "runningTitle": "程序正在自动往下走，遇到返回值时会停下来等你作答",
+    "again": "已回到第 1 步。点「开始演示」重新播放，或先换个 n 再试。"
   },
   "code": [
     "int fib(int n) {",
@@ -14,51 +14,51 @@
     "    return fib(n - 1) + fib(n - 2);",
     "}"
   ],
-  "codeHint": "实底=当前行 · 下划线=正在执行的调用",
+  "codeHint": "底色 = 当前行 · 下划线 = 正在执行的调用",
   "param": {
     "name": "n",
     "label": "递归参数 n",
     "min": 2,
     "max": 5,
     "default": 3,
-    "hint": "n 决定要判定多少次返回：n=2 有 2 次、n=3 有 4 次、n=5 有 14 次。提示开着先走一遍，看清「↩」那一行和连线的对应；关掉提示再走一遍，就只能靠代码自己推断了。"
+    "hint": "n 越大，要判断的返回次数越多：n=2 时 2 次，n=3 时 4 次，n=5 时 14 次。建议先开着提示走一遍，看清「返回到」那一行和连线的对应；再关掉提示，挑战自己读代码判断。"
   },
   "hintToggle": {
-    "label": "显示返回地址（提示）",
-    "off": "提示已关：连线和帧上的「↩」都收起来了，只能靠代码第 3 行自己推断。"
+    "label": "显示返回地址提示",
+    "off": "提示已关：连线和栈帧上的「返回到」都隐藏了，现在只能靠你读第 3 行代码来判断。"
   },
   "score": {
-    "streak": "连对 {n} 次",
-    "wrong": "本题已错 {n} 次",
-    "progress": "返回判定 {done} / {total}"
+    "streak": "连续答对 {n} 次",
+    "wrong": "已答错 {n} 次",
+    "progress": "返回判断 {done} / {total}"
   },
   "states": {
     "run": "执行中",
-    "wait": "等待子调用",
+    "wait": "等待下一层返回",
     "done": "已返回"
   },
   "assembly": {
-    "hint": "只画此刻在等返回值的那一条",
+    "hint": "只显示当前正在等结果的那一层",
     "depth": "第 {depth} 层",
-    "idle": "栈里没有正在等的帧",
+    "idle": "现在没有正在等待返回的栈帧",
     "waiting": "待填",
-    "aLabel": "左槽",
-    "bLabel": "右槽",
-    "more": "栈里还有 {n} 层在等"
+    "aLabel": "左边",
+    "bLabel": "右边",
+    "more": "还有 {n} 层在等结果"
   },
   "ask": {
-    "topic": "第 {index} 次返回判定",
-    "copy": "fib({child}) 刚算出 {value}。程序接下来从代码的哪一处继续？",
-    "needAnswer": "先指认它回到哪一处，值才会被投递。",
-    "noPrev": "这已经是第一次返回判定了。",
+    "topic": "第 {index} 题 · 返回值去哪",
+    "copy": "fib({child}) 刚算出 {value}。接下来，程序该回到代码的哪一处继续？",
+    "needAnswer": "请在下面选一个位置，再点「确认」——选对了，这个值才会被送过去。",
+    "noPrev": "已经是第一题啦。",
     "feedback": {
-      "correct": "对了：{value} 回到第 {line} 行{side}，落进 fib({k}) 的{slotName}。帧上「↩」那一行写的就是这个地址。",
-      "restart": "回到函数开头，等于把 fib({k}) 重新执行一遍；它又会调用 fib({k} - 1)，算完还是回到这里——这个循环永远结束不了，栈只会越堆越高。",
-      "leftWrong": "这一次 fib({k}) 的左槽已经填好了，它在等右槽。回到左槽等于把一个值填两遍，右槽永远是空的。",
-      "rightWrong": "加号右边要等左边算完才执行，此时 fib({k}) 的左槽还空着，轮到右槽还早。"
+      "correct": "答对了！{value} 回到第 {line} 行的{side}，落进 fib({k}) 的{slotName}。栈帧上「返回到」那一行写的就是这个位置。",
+      "restart": "回到函数开头，就等于把 fib({k}) 从头再算一遍；可它又会调用 fib({k} - 1)，算完还是回到开头……这样永远停不下来，调用栈只会越堆越高。",
+      "leftWrong": "这一次 fib({k}) 的加号左边已经填好了，它正在等右边。再回到左边，等于把一个值填两遍，右边永远是空的。",
+      "rightWrong": "加号右边要等左边算完才会执行。现在 fib({k}) 的左边还空着，轮不到右边。"
     },
-    "reveal": "正确位置已标出。",
-    "retry": "先在三个位置里选一个。"
+    "reveal": "正确答案已经用橙框标出来了，选中它再确认一次。",
+    "retry": "请先从上面三个位置里选一个，再点「确认」。"
   },
   "counterExample": {
     "badge": "错误示范",
@@ -67,73 +67,73 @@
       "fib({k}) 从头开始执行",
       "又调用 fib({k} - 1)，再算一遍",
       "算完还是回到开头",
-      "→ 无限重算，栈越堆越高"
+      "→ 永远算不完，调用栈越堆越高"
     ]
   },
   "frame": {
     "retMain": "main 的调用处",
-    "retLeft": "第 3 行 加号左侧",
-    "retRight": "第 3 行 加号右侧",
-    "noteEnter": "刚入栈，等第 3 行的判断",
+    "retLeft": "第 3 行 · 加号左边",
+    "retRight": "第 3 行 · 加号右边",
+    "noteEnter": "刚入栈，接下来要检查 n <= 1",
     "noteBase": "n <= 1，直接返回 {value}",
-    "noteWaitLeft": "等 fib({m}) 返回",
-    "noteWaitRight": "左槽 a = {a}，等 fib({m}) 返回",
-    "noteFillLeft": "左槽 a = {a}，接着算右槽 fib({m})",
-    "noteFillRight": "a = {a}，b = {b}，两槽齐全",
+    "noteWaitLeft": "正在等 fib({m}) 返回",
+    "noteWaitRight": "左边已有 a = {a}，正在等 fib({m}) 返回",
+    "noteFillLeft": "左边已有 a = {a}，接着算右边的 fib({m})",
+    "noteFillRight": "a = {a}，b = {b}，加号两边齐了",
     "noteSum": "{a} + {b} = {sum}，返回 {sum}"
   },
   "steps": [
     {
       "id": "enter",
       "line": 2,
-      "text": "main 调用 fib({n})：第一张帧入栈，帧上记着返回地址「main 的调用处」。"
+      "text": "main 调用 fib({n})：第一张栈帧入栈，上面写着它的返回地址——「main 的调用处」，也就是算完后要回去的地方。"
     },
     {
       "id": "push",
       "line": 2,
-      "text": "压入 fib({n})（第 {depth} 层）：它的返回地址是「{ret}」——算完之后就回到那里，不是回到函数开头。"
+      "text": "又压入一张 fib({n}) 的栈帧（第 {depth} 层）：它的返回地址是「{ret}」。算完后就回到这里，而不是回到函数开头。"
     },
     {
       "id": "base",
       "line": 2,
-      "text": "n = {n} <= 1 成立，fib({n}) 直接 return {value}。卡片还留在栈上，等父调用把它取走。"
+      "text": "n = {n} <= 1 成立，fib({n}) 直接返回 {value}。这张栈帧先留在栈顶，等上一层来取走这个值。"
     },
     {
       "id": "callLeft",
       "line": 3,
       "site": "left",
-      "text": "fib({n}) 执行第 3 行，先算加号左边 fib({m})：本层转入等待，返回地址指向「第 3 行 加号左侧」。"
+      "text": "fib({n}) 执行到第 3 行，先算加号左边的 fib({m})：这一层先等着，它的返回地址是「第 3 行 · 加号左边」。"
     },
     {
       "id": "fillLeft",
       "line": 3,
-      "text": "fib({m}) 的 {value} 落进 fib({n}) 的左槽（局部变量 a = {value}），fib({n}) 接着算右槽 fib({m2})。"
+      "text": "fib({m}) 把 {value} 交回 fib({n})，填进加号左边（a = {value}）。接着 fib({n}) 去算右边的 fib({m2})。"
     },
     {
       "id": "callRight",
       "line": 3,
       "site": "right",
-      "text": "fib({n}) 开始算加号右边 fib({m})：返回地址指向「第 3 行 加号右侧」。左槽里已经存着 a = {a}。"
+      "text": "fib({n}) 开始算加号右边的 fib({m})：返回地址是「第 3 行 · 加号右边」。左边已经存好了 a = {a}。"
     },
     {
       "id": "fillRight",
       "line": 3,
-      "text": "右槽也填好了：a = {a}，b = {b}。两个槽都满，fib({n}) 才能做加法。"
+      "text": "右边也填好了：a = {a}，b = {b}。加号两边都有了，fib({n}) 可以相加了。"
     },
     {
       "id": "sum",
       "line": 3,
-      "text": "fib({n}) = {a} + {b} = {sum}：本层算出 {sum}，卡片变成已返回，等着被父调用取走。"
+      "text": "fib({n}) = {a} + {b} = {sum}。这一层算出 {sum}，栈帧变成「已返回」，等着上一层来取。"
     },
     {
       "id": "ask",
       "line": 3,
-      "text": "fib({child}) 刚刚 return {value}。程序停在这里：它该回到代码的哪一处？"
+      "text": "fib({child}) 刚刚返回 {value}。它该回到代码的哪一处继续执行？"
     },
     {
       "id": "done",
       "line": 4,
-      "text": "最后的 {value} 回到 main 的调用处，栈空。全程 {calls} 次调用，做了 {asks} 次返回判定。"
+      "text": "最后的 {value} 回到 main 的调用处，调用栈清空。整个过程一共调用了 {calls} 次 fib，完成了 {asks} 次返回判断。"
     }
   ],
   "options": [
@@ -158,13 +158,13 @@
   ],
   "optionWhere": "第 {line} 行 · {label}",
   "replay": {
-    "button": "回溯路径",
-    "head": "回溯路径",
-    "hint": "折线从最深的帧一路回到 main，每段的标签就是那条返回地址",
+    "button": "看返回路线",
+    "head": "返回路线图",
+    "hint": "这条折线从最深的那一层开始，一步一步回到 main；每一段上标的就是这一步的返回地址",
     "main": "main",
     "depthLabel": "第 {depth} 层",
-    "segment": "第 {line} 行 {side}",
+    "segment": "第 {line} 行 · {side}",
     "segmentMain": "回到 main",
-    "node": "fib({n}) → {value}"
+    "node": "fib({n}) = {value}"
   }
 }

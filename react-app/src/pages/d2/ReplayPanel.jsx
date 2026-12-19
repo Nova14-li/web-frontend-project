@@ -46,7 +46,7 @@ export default function ReplayPanel({ open, returns, data }) {
 
   return (
     <section className="panel replay" ref={panelRef}>
-      <div className="panel-head">回溯路径<span className="code-hint">{data.hint}</span></div>
+      <div className="panel-head">返回路线<span className="code-hint">{data.hint}</span></div>
       <div className="replay-body">
         <svg
           className="replay-svg"

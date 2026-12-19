@@ -136,7 +136,7 @@ export default function D3() {
     const value = Number(rateValue);
     if (!Number.isFinite(value) || value < 1000) {
       setRateValue(String(rate));
-      setStatus('每秒调用次数至少填 1000。');
+      setStatus('每秒调用次数不能少于 1000，已恢复为上一次的数值。');
       return;
     }
     setStatus('');
@@ -156,10 +156,10 @@ export default function D3() {
   if (loadError) {
     return (
       <div className="d3">
-        <Topbar tag="难点 3 / 3 · 时间与空间代价" />
+        <Topbar tag="难点 3 / 3 · 调用次数与栈深" />
         <main className="wrap">
           <p className="status error" role="alert">
-            数据没加载成功（{loadError.message}）。按顺序查：控制台报错 → 地址栏是不是 http:// 打开 → 路径与文件名是否为 {DATA_FILE}。
+            页面内容没有加载成功（错误信息：{loadError.message}）。请刷新页面重试；如果你是在浏览器里直接打开本地文件，请改为通过网站地址访问；仍然不行请联系老师。
           </p>
         </main>
         <IndexNav current="/d3" />
@@ -170,9 +170,9 @@ export default function D3() {
   if (!data) {
     return (
       <div className="d3">
-        <Topbar tag="难点 3 / 3 · 时间与空间代价" />
+        <Topbar tag="难点 3 / 3 · 调用次数与栈深" />
         <main className="wrap">
-          <p className="status">加载中…</p>
+          <p className="status">正在加载，请稍候…</p>
         </main>
         <IndexNav current="/d3" />
       </div>
@@ -204,7 +204,7 @@ export default function D3() {
 
   return (
     <div className="d3">
-      <Topbar tag="难点 3 / 3 · 时间与空间代价" />
+      <Topbar tag="难点 3 / 3 · 调用次数与栈深" />
 
       <main className="wrap">
         <h1 className="page-title">{data.title}</h1>
@@ -247,7 +247,7 @@ export default function D3() {
 
         {/* 双曲线图：canvas 手绘，不引图表库 */}
         <section className="panel chart-panel">
-          <div className="panel-head">调用次数 vs 栈深<span className="code-hint" title={data.chart.hint}>{data.chart.hint}</span></div>
+          <div className="panel-head">调用次数与栈深<span className="code-hint" title={data.chart.hint}>{data.chart.hint}</span></div>
           <ChartPanel n={n} mode={mode} config={data.chart} />
           <div className="chart-foot">
             <div className="legend">
@@ -266,7 +266,7 @@ export default function D3() {
         {/* 下半：实测窗口 + 现实时间换算 */}
         <div className="d3-bottom">
           <section className="panel">
-            <div className="panel-head">实测窗口<span className="code-hint" title={runHint}>{runHint}</span></div>
+            <div className="panel-head">模拟运行<span className="code-hint" title={runHint}>{runHint}</span></div>
             <div className="panel-body">
               <div className="run-row">
                 <span className="run-counter">{runCounter}</span>
@@ -283,7 +283,7 @@ export default function D3() {
           </section>
 
           <section className="panel">
-            <div className="panel-head">现实时间换算<span className="code-hint" title={data.convert.hint}>{data.convert.hint}</span></div>
+            <div className="panel-head">换算成真实时间<span className="code-hint" title={data.convert.hint}>{data.convert.hint}</span></div>
             <div className="panel-body convert-body">
               <p className="convert-text">{convertText}</p>
               <p className="convert-compare">{convertCompare}</p>

@@ -84,7 +84,7 @@ export function buildTrace(data, n) {
     child.state = 'done';
     child.value = value;
 
-    const side = slot === 'left' ? '加号左侧' : '加号右侧';
+    const side = slot === 'left' ? '加号左边' : '加号右边';
     const slotName = slot === 'left' ? data.assembly.aLabel : data.assembly.bLabel;
     const vars = { k, value, child: childN, line: CALL_LINE, side, slotName };
 
@@ -115,7 +115,7 @@ export function buildTrace(data, n) {
       },
     });
 
-    events.push({ fromN: childN, toN: k, value, slot, side, sideShort: slot === 'left' ? '左' : '右', line: CALL_LINE, depth: depth + 1 });
+    events.push({ fromN: childN, toN: k, value, slot, side, sideShort: slot === 'left' ? '加号左边' : '加号右边', line: CALL_LINE, depth: depth + 1 });
   }
 
   // 真递归：与代码逐行对应；弹栈动作交给调用方（判完、填槽之后再弹）

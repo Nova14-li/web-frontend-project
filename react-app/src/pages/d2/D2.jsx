@@ -216,10 +216,10 @@ export default function D2() {
   if (loadError) {
     return (
       <>
-        <Topbar tag="难点 2 / 3 · 返回地址与回溯" />
+        <Topbar tag="难点 2 / 3 · 返回值回到哪" />
         <main className="wrap">
           <p className="status error" role="alert">
-            数据没加载成功（{loadError.message}）。按顺序查：控制台报错 → 地址栏是不是 http:// 打开 → 路径与文件名是否为 {DATA_FILE}。
+            页面内容没有加载成功（错误信息：{loadError.message}）。请刷新页面重试；如果你是在浏览器里直接打开本地文件，请改为通过网站地址访问；仍然不行请联系老师。
           </p>
         </main>
         <IndexNav current="/d2" />
@@ -230,9 +230,9 @@ export default function D2() {
   if (!data || steps.length === 0) {
     return (
       <>
-        <Topbar tag="难点 2 / 3 · 返回地址与回溯" />
+        <Topbar tag="难点 2 / 3 · 返回值回到哪" />
         <main className="wrap">
-          <p className="status">加载中…</p>
+          <p className="status">正在加载，请稍候…</p>
         </main>
         <IndexNav current="/d2" />
       </>
@@ -279,7 +279,7 @@ export default function D2() {
     const { min, max } = data.param;
     if (!Number.isInteger(n) || n < min || n > max) {
       setParamValue(String(currentN));
-      setStatus(`n 请填 ${min}–${max} 之间的整数。`);
+      setStatus(`n 需要是 ${min} 到 ${max} 之间的整数，已恢复为上一次的值。`);
       return;
     }
     rebuild(n, { hint: true });
@@ -385,7 +385,7 @@ export default function D2() {
 
   return (
     <>
-      <Topbar tag="难点 2 / 3 · 返回地址与回溯" />
+      <Topbar tag="难点 2 / 3 · 返回值回到哪" />
 
       <main className="wrap">
         <div className="page-head">
@@ -459,7 +459,7 @@ export default function D2() {
             </button>
           )}
           <button type="button" className="ghost" onClick={() => rebuild(currentN, { hint: true })}>
-            重新开始
+            从头开始
           </button>
           <button type="button" className="ghost" disabled={backDisabled} onClick={goPrevAsk}>
             回到上一题
