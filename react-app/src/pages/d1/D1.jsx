@@ -12,7 +12,7 @@ import { buildTrace } from './d1_buildTrace';
 import './d1.css';
 
 const DATA_FILE = 'data/d1.json';
-const DATA_URL = '/data/d1.json'; // public/ 目录由 Vite 挂到站点根路径
+const DATA_URL = './data/d1.json'; // public/ 目录由 Vite 挂到站点根路径
 const PLAY_INTERVAL = 800; // 播放时每步停留毫秒数，只影响节奏，不影响结果
 
 export default function D1() {

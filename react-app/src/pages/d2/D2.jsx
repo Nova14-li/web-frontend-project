@@ -15,8 +15,8 @@ import ReplayPanel from './ReplayPanel';
 import './d2.css';
 
 const DATA_FILE = 'data/d2.json';
-const DATA_URL = '/data/d2.json'; // public/ 目录由 Vite 挂到站点根路径
-const AUTO_MS = 1100; // 演示时每步自动前进的间隔，只影响节奏
+const DATA_URL = './data/d2.json'; // public/ 目录由 Vite 挂到站点根路径
+const AUTO_MS = 700; // 演示时每步自动前进的间隔，只影响节奏
 const PACE_SEC = (AUTO_MS / 1000).toFixed(1);
 const CALL_LINE = 3;
 const SVG_NS = 'http://www.w3.org/2000/svg';

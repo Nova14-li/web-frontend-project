@@ -5,4 +5,4 @@ export default defineConfig({
   plugins: [react()],
 })
 
-base: '/myapp/'
+base: './'

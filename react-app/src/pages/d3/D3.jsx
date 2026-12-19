@@ -9,7 +9,7 @@ import { usePersist } from '../../hooks/usePersist';
 import './d3.css';
 
 const DATA_FILE = 'data/d3.json';
-const DATA_URL = '/data/d3.json'; // public/ 目录由 Vite 挂到站点根路径
+const DATA_URL = './data/d3.json'; // public/ 目录由 Vite 挂到站点根路径
 const RUN_LIMIT = 1000; // 观察窗口 1 秒：跑不完就停，用已完成比例反推剩余时间
 const DEFAULT_RATE = 1000000; // 每秒调用次数（只影响换算与实测节奏）
 
