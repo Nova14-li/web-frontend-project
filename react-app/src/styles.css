@@ -351,57 +351,179 @@ button.ghost {
   .hero-title { font-size: 32px; }
 }
 
-/* ---------- 2.2 索引侧边栏（d1 / d2 / d3 共用） ---------- */
-/* 平时只露出右缘一条竖签；点箭头后，左侧的链接面板滑出 */
+/* ---------- 2.2 索引页签（d1 / d2 / d3 共用） ---------- */
+/* 默认贴在右上角，点按向下弹出目录；按住页签可贴着视口四边拖动。
+   停靠边、沿边位置、面板位置由 IndexNav.jsx 写入 --nav-* / --links-* 变量。
+   data-edge：top / bottom 为横排页签，right / left 为竖排页签。 */
 .index-nav {
   position: fixed;
-  top: 50%;
-  right: 0;
-  transform: translateY(-50%);
+  left: var(--nav-left);
+  top: var(--nav-top);
+  width: var(--nav-width);
+  height: var(--nav-height);
   z-index: 40;
-  display: flex;
-  align-items: center;
 }
 
 .index-nav__tab {
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   align-items: center;
-  gap: 10px;
-  padding: 14px 9px;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0 10px;
   border: 1px solid #d7deec;
-  border-right: none;
-  border-radius: 12px 0 0 12px;
+  border-radius: 12px;
   background: #fff;
   color: #2b4573;
-  cursor: pointer;
-  box-shadow: -3px 4px 16px rgba(23, 32, 58, .10);
-}
-.index-nav__arrow { font-size: 15px; line-height: 1; transition: transform .26s ease; }
-.index-nav__label {
-  writing-mode: vertical-rl;
-  letter-spacing: 5px;
   font-size: 13px;
-  font-weight: 600;
+  line-height: 1.2;
+  cursor: grab;
+  touch-action: none; /* 触屏上按住页签拖动时不触发页面滚动 */
+  user-select: none;
+  -webkit-user-select: none;
+  box-shadow: -3px 4px 16px rgba(23, 32, 58, .10);
+  transition: background-color .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+.index-nav__tab:hover:not(:disabled) {
+  background: #f7faff;
+  border-color: #bfcfe8;
+  color: #2b4573;
+}
+.index-nav__tab:focus-visible {
+  outline: 3px solid rgba(43, 69, 115, .34);
+  outline-offset: -3px;
 }
 
+/* 四条边各自的朝向、贴边侧和圆角：贴边一侧不画边框，只保留内侧圆角 */
+.index-nav[data-edge="top"] .index-nav__tab {
+  border-top: none;
+  border-radius: 0 0 12px 12px;
+  box-shadow: -2px 5px 16px rgba(23, 32, 58, .12);
+}
+.index-nav[data-edge="bottom"] .index-nav__tab {
+  border-bottom: none;
+  border-radius: 12px 12px 0 0;
+  box-shadow: -2px -4px 16px rgba(23, 32, 58, .12);
+}
+.index-nav[data-edge="right"] .index-nav__tab {
+  flex-direction: column;
+  padding: 10px 0;
+  border-right: none;
+  border-radius: 12px 0 0 12px;
+  box-shadow: -4px 4px 16px rgba(23, 32, 58, .11);
+}
+.index-nav[data-edge="left"] .index-nav__tab {
+  flex-direction: column;
+  padding: 10px 0;
+  border-left: none;
+  border-radius: 0 12px 12px 0;
+  box-shadow: 4px 4px 16px rgba(23, 32, 58, .11);
+}
+
+/* 箭头始终指向目录将要弹出的方向，展开后反过来指向关闭方向 */
+.index-nav__arrow {
+  display: inline-block;
+  flex: none;
+  font-size: 14px;
+  line-height: 1;
+  transition: transform .26s ease;
+}
+.index-nav[data-edge="top"] .index-nav__arrow { transform: rotate(-90deg); }
+.index-nav[data-edge="top"].open .index-nav__arrow { transform: rotate(90deg); }
+.index-nav[data-edge="bottom"] .index-nav__arrow { transform: rotate(90deg); }
+.index-nav[data-edge="bottom"].open .index-nav__arrow { transform: rotate(-90deg); }
+.index-nav[data-edge="right"] .index-nav__arrow { transform: rotate(0deg); }
+.index-nav[data-edge="right"].open .index-nav__arrow { transform: rotate(180deg); }
+.index-nav[data-edge="left"] .index-nav__arrow { transform: rotate(180deg); }
+.index-nav[data-edge="left"].open .index-nav__arrow { transform: rotate(0deg); }
+
+/* 点阵拖动手柄：横排时横着排，竖排时竖着排 */
+.index-nav__grip {
+  flex: none;
+  width: 20px;
+  height: 10px;
+  background-image: radial-gradient(circle, currentColor 1.1px, transparent 1.4px);
+  background-size: 6px 5px;
+  background-position: center;
+  opacity: .36;
+}
+.index-nav[data-edge="right"] .index-nav__grip,
+.index-nav[data-edge="left"] .index-nav__grip {
+  width: 10px;
+  height: 20px;
+  background-size: 5px 6px;
+}
+
+.index-nav__label {
+  display: inline-block;
+  flex: none;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 2px;
+  white-space: nowrap;
+}
+.index-nav[data-edge="right"] .index-nav__label,
+.index-nav[data-edge="left"] .index-nav__label {
+  writing-mode: vertical-rl;
+  letter-spacing: 4px;
+}
+
+.index-nav.is-dragging .index-nav__tab {
+  cursor: grabbing;
+  background: #f7faff;
+  border-color: #b9c8e2;
+  box-shadow: -3px 7px 22px rgba(23, 32, 58, .20);
+}
+.index-nav.is-dragging .index-nav__grip { opacity: .62; }
+body.is-dragging-index,
+body.is-dragging-index * {
+  cursor: grabbing !important;
+  user-select: none !important;
+  -webkit-user-select: none !important;
+}
+
+/* 目录面板：绝对定位在页签内侧，位置由组件算好并限制在视口内 */
 .index-nav__links {
   position: absolute;
-  top: 50%;
-  right: 100%;
-  margin: 0 12px 0 0;
-  padding: 10px 8px;
+  left: var(--links-left);
+  top: var(--links-top);
+  width: 224px;
+  max-width: calc(100vw - 24px);
+  max-height: calc(100vh - 24px);
+  overflow-y: auto;
+  margin: 0;
+  padding: 9px 8px;
   list-style: none;
   background: #fff;
   border: 1px solid var(--line);
   border-radius: 12px;
-  box-shadow: -4px 8px 22px rgba(23, 32, 58, .12);
+  box-shadow: 0 10px 26px rgba(23, 32, 58, .14);
   opacity: 0;
+  visibility: hidden;
   pointer-events: none;
-  transform: translateY(-50%) translateX(14px);
-  transition: opacity .22s ease, transform .22s ease;
+  z-index: 1;
+  will-change: opacity, transform;
+  transition: opacity .2s ease, transform .22s ease, visibility 0s linear .22s;
 }
-.index-nav__links li { min-width: 168px; }
+/* 收起时从页签一侧滑出 / 滑回：上、左贴边向下或向右弹，下、右贴边反过来 */
+.index-nav[data-edge="top"] .index-nav__links { transform: translateY(-8px); }
+.index-nav[data-edge="bottom"] .index-nav__links { transform: translateY(8px); }
+.index-nav[data-edge="left"] .index-nav__links { transform: translateX(-8px); }
+.index-nav[data-edge="right"] .index-nav__links { transform: translateX(8px); }
+
+.index-nav.open .index-nav__links {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translate(0, 0);
+  transition: opacity .2s ease, transform .22s ease, visibility 0s;
+}
+
+.index-nav__links li { min-width: 0; }
 .index-nav__links a {
   display: block;
   padding: 9px 12px;
@@ -410,17 +532,44 @@ button.ghost {
   text-decoration: none;
   white-space: nowrap;
   font-size: 14px;
+  transition: background-color .16s ease, color .16s ease;
 }
 .index-nav__links a:hover { background: #f4f7ff; }
+.index-nav__links a:focus-visible {
+  outline: 2px solid #2b4573;
+  outline-offset: -2px;
+}
 .index-nav__links a.is-current {
   background: #2b4573;
   color: #fff;
   font-weight: 600;
 }
+.index-nav__links a.is-current:focus-visible { outline-color: #fff; }
 
-.index-nav.open .index-nav__links {
-  opacity: 1;
-  pointer-events: auto;
-  transform: translateY(-50%) translateX(0);
+.index-nav__tip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 8px 2px 0;
+  padding: 8px 4px 1px;
+  border-top: 1px dashed var(--line);
+  color: var(--muted);
+  font-size: 11.5px;
+  line-height: 1.5;
+  white-space: nowrap;
+  pointer-events: none;
 }
-.index-nav.open .index-nav__arrow { transform: rotate(180deg); }
+.index-nav__tip-grip {
+  flex: none;
+  font-size: 13px;
+  line-height: 1;
+  color: #93a2bb;
+  letter-spacing: -1px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .index-nav__arrow,
+  .index-nav__links,
+  .index-nav.open .index-nav__links,
+  .index-nav__links a { transition: none; }
+}
