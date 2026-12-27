@@ -16,8 +16,8 @@
 | 选题名称 | 递归与调用栈 |
 | 迭代编号 | □ 迭代①（难点 1 完成＋难点 2、3 骨架）　□ 迭代②（3 个难点网页完成）　☑ 迭代③（网站整体完成） |
 | 仓库链接 | https://gitee.com/li_hub/web-frontend-project |
-| 在线演示链接 | http://202.112.195.45/space/202511581051/finalProj/dist/index.html |
-| 本报告对应提交区间 | 从 6b216b67efde1961763995dd5e6a462e4fc6e548 到 fdd79b21ba7651fc8b7272bb5ad53b155f2cc4ff |
+| 在线演示链接 | http://202.112.195.45/space/202511581051/finalProj/src/index.html |
+| 本报告对应提交区间 | 从 6b216b67efde1961763995dd5e6a462e4fc6e548 到 952dac7f5c84963e80cb0b6961d98d70c1c9f5ad |
 | 提交日期 | 2026-12-21 |
 
 ## 1. 本迭代目标与完成情况
